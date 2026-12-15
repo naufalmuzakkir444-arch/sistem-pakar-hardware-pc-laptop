@@ -1,0 +1,294 @@
+{
+    "metadata": {
+        "judul": "Sistem Pakar Diagnosis Kerusakan Hardware dan Booting Laptop/PC",
+        "metode": "Forward Chaining",
+        "strategi_resolusi_konflik": "Specificity (Prioritas jumlah premis terbanyak) & Rule Order"
+    },
+    "fakta": {
+        "F01": {
+            "nama": "Layar gelap saat dinyalakan",
+            "pertanyaan": "Apakah lampu indikator power menyala, tetapi layar tetap gelap (blank)?",
+            "why": "Untuk mengetahui apakah arus listrik sudah masuk ke motherboard namun proses inisialisasi tampilan (POST) gagal."
+        },
+        "F02": {
+            "nama": "Terdengar bunyi beep berulang",
+            "pertanyaan": "Apakah terdengar bunyi beep panjang berulang atau pola beep tertentu saat dinyalakan?",
+            "why": "Bunyi beep adalah kode diagnostik BIOS untuk menandakan komponen perangkat keras tertentu tidak terdeteksi."
+        },
+        "F03": {
+            "nama": "Kipas berputar kencang",
+            "pertanyaan": "Apakah kipas pendingin (fan) berputar sangat kencang saat perangkat dinyalakan?",
+            "why": "Putaran kipas maksimal menandakan adanya daya masuk atau respons sistem terhadap suhu tinggi."
+        },
+        "F04": {
+            "nama": "Pesan No Bootable Device",
+            "pertanyaan": "Apakah muncul pesan 'No Bootable Device' atau 'Operating System Not Found' di layar?",
+            "why": "Pesan ini menandakan BIOS gagal menemukan file sistem operasi pada media penyimpanan."
+        },
+        "F05": {
+            "nama": "Masuk ke BIOS otomatis",
+            "pertanyaan": "Apakah perangkat selalu masuk ke tampilan menu BIOS secara otomatis setiap dinyalakan?",
+            "why": "Sistem akan mengalihkan ke menu BIOS jika tidak ada perangkat booting yang valid."
+        },
+        "F06": {
+            "nama": "Jam dan tanggal BIOS ter-reset",
+            "pertanyaan": "Apakah jam dan tanggal di sistem kembali ke pengaturan awal (reset) setelah perangkat dimatikan?",
+            "why": "Reset pengaturan waktu menandakan hilangnya daya cadangan pada chip penyimpanan konfigurasi BIOS."
+        },
+        "F07": {
+            "nama": "Mati mendadak setelah 5-15 menit",
+            "pertanyaan": "Apakah perangkat menyala normal sebentar (5-15 menit), lalu mati mendadak tanpa peringatan?",
+            "why": "Mati mendadak setelah beroperasi beberapa menit merupakan ciri khas fitur pengaman suhu (thermal shutdown)."
+        },
+        "F08": {
+            "nama": "Casing terasa sangat panas",
+            "pertanyaan": "Apakah bagian bawah laptop atau casing terasa sangat panas berlebih (overheat)?",
+            "why": "Panas berlebih pada permukaan bodi mengonfirmasi adanya hambatan pembuangan panas dari dalam perangkat."
+        },
+        "F09": {
+            "nama": "Suara ketukan dari dalam drive",
+            "pertanyaan": "Apakah terdengar suara ketukan halus (clicking sound) atau decitan dari area penyimpanan?",
+            "why": "Suara mekanis tidak normal menunjukkan gangguan fisik pada komponen pembaca hard disk."
+        },
+        "F10": {
+            "nama": "BSOD error manajemen memori",
+            "pertanyaan": "Apakah muncul layar biru (BSOD) dengan kode error memori saat memuat sistem operasi?",
+            "why": "BSOD saat memuat OS menandakan adanya kegagalan baca/tulis pada alamat memori utama."
+        },
+        "F11": {
+            "nama": "Layar bergaris atau artifact",
+            "pertanyaan": "Apakah layar menyala tetapi tampilan bergaris, pecah-pecah (artifact), atau berkedip parah?",
+            "why": "Distorsi visual merupakan indikator utama gangguan pemrosesan sinyal grafis."
+        },
+        "F12": {
+            "nama": "Mati total tanpa indikator",
+            "pertanyaan": "Apakah perangkat mati total (tidak ada lampu indikator menyala sama sekali) saat tombol power ditekan?",
+            "why": "Untuk membedakan antara kegagalan booting dengan terputusnya suplai daya utama."
+        },
+        "F13": {
+            "nama": "Indikator charger mati",
+            "pertanyaan": "Apakah lampu indikator adaptor/charger mati atau baterai tidak terisi saat dicolokkan?",
+            "why": "Memastikan apakah gangguan berasal dari rangkaian daya eksternal atau jalur pengisian daya."
+        },
+        "F14": {
+            "nama": "Suhu prosesor di BIOS > 85°C",
+            "pertanyaan": "Apakah suhu prosesor di menu BIOS terpantau di atas 85°C dalam kondisi diam (idle)?",
+            "why": "Suhu idle di atas 85°C membuktikan sistem pendinginan gagal membuang panas prosesor."
+        }
+    },
+    "kesimpulan_antara": {
+        "KA01": "Kegagalan proses POST (Power-On Self-Test) pada komponen utama",
+        "KA02": "Kegagalan sistem membaca media penyimpanan atau konfigurasi boot",
+        "KA03": "Gangguan manajemen suhu (thermal) dan sirkulasi udara"
+    },
+    "kesimpulan_akhir": {
+        "H01": {
+            "nama": "Kerusakan atau Kotor pada Modul RAM",
+            "saran": "Lepas keping RAM, bersihkan pin kuningannya menggunakan penghapus karet lembut, lalu pasang kembali atau uji pada slot lain."
+        },
+        "H02": {
+            "nama": "Kerusakan Media Penyimpanan (HDD/SSD)",
+            "saran": "Periksa kabel konektor SATA/NVMe, cek kesehatan drive menggunakan aplikasi S.M.A.R.T (CrystalDiskInfo), dan segera cadangkan data."
+        },
+        "H03": {
+            "nama": "Baterai CMOS Lemah / Habis",
+            "saran": "Ganti baterai koin CMOS (tipe CR2032) pada motherboard, lalu atur ulang tanggal serta prioritas booting di BIOS."
+        },
+        "H04": {
+            "nama": "Overheating / Pasta Termal Kering",
+            "saran": "Bersihkan debu pada ventilasi dan sirip kipas, lalu ganti pasta termal (thermal paste) pada prosesor."
+        },
+        "H05": {
+            "nama": "Kerusakan Chipset Grafis (GPU / VGA)",
+            "saran": "Hubungkan perangkat ke monitor eksternal untuk memastikan kerusakan layar vs GPU; jika tetap bergaris, lakukan servis chipset VGA."
+        },
+        "H06": {
+            "nama": "Kerusakan Rangkaian Daya / Adaptor (IC Power)",
+            "saran": "Uji tegangan keluaran adaptor menggunakan multimeter; jika adaptor normal, periksa jalur IC Power pada motherboard."
+        }
+    },
+    "aturan": [
+        {
+            "kode": "R01",
+            "if_all": [
+                "F01",
+                "F03"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "KA01",
+            "penjelasan": "Daya masuk (kipas berputar) namun layar gelap menandakan sistem tertahan pada tahap POST sebelum sinyal video dikirim.",
+            "sumber": "Mueller, S. (2015). Upgrading and Repairing PCs (22nd Ed.), Bab 19: Diagnostics."
+        },
+        {
+            "kode": "R02",
+            "if_all": [
+                "F01",
+                "F02"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "KA01",
+            "penjelasan": "Bunyi beep saat layar gelap adalah kode diagnostik langsung dari BIOS bahwa inisialisasi perangkat keras gagal.",
+            "sumber": "Dokumentasi AMI & Award BIOS Beep Codes."
+        },
+        {
+            "kode": "R03",
+            "if_all": [],
+            "if_any": [
+                "F04",
+                "F05"
+            ],
+            "if_not": [],
+            "then": "KA02",
+            "penjelasan": "Sistem berhasil melewati POST, tetapi BIOS tidak menemukan sistem operasi untuk dimuat.",
+            "sumber": "Modul Perakitan dan Perawatan Komputer SMK TKJ, Kemendikbud."
+        },
+        {
+            "kode": "R04",
+            "if_all": [
+                "F07",
+                "F08"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "KA03",
+            "penjelasan": "Perangkat mati mendadak disertai panas berlebih memicu fitur thermal shutdown untuk melindungi prosesor.",
+            "sumber": "Intel Thermal Management Guidelines & Troubleshooting Guide."
+        },
+        {
+            "kode": "R05",
+            "if_all": [
+                "F03",
+                "F14"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "KA03",
+            "penjelasan": "Kipas berputar maksimal namun suhu idle di atas 85°C menunjukkan perpindahan panas ke heatsink terhambat.",
+            "sumber": "Mueller, S. (2015). Upgrading and Repairing PCs, Bab 16: Power Supply and Cooling."
+        },
+        {
+            "kode": "R06",
+            "if_all": [
+                "KA01",
+                "F02"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H01",
+            "penjelasan": "Kegagalan POST yang disertai bunyi beep berulang umumnya merujuk pada modul RAM yang tidak terbaca motherboard.",
+            "sumber": "Dokumentasi AMI BIOS Beep Codes (Memory Refresh Failure)."
+        },
+        {
+            "kode": "R07",
+            "if_all": [
+                "F10"
+            ],
+            "if_any": [],
+            "if_not": [
+                "F04"
+            ],
+            "then": "H01",
+            "penjelasan": "BSOD terkait manajemen memori saat OS dimuat (padahal drive terbaca) menandakan sektor memori RAM rusak.",
+            "sumber": "Microsoft Windows Bug Check Code Reference (MEMORY_MANAGEMENT)."
+        },
+        {
+            "kode": "R08",
+            "if_all": [
+                "KA02",
+                "F09"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H02",
+            "penjelasan": "Kegagalan booting yang diiringi bunyi ketukan mekanis menandakan kerusakan fisik pada piringan atau head hard disk.",
+            "sumber": "Modul Troubleshooting Perangkat Keras Komputer, Kemendikbud."
+        },
+        {
+            "kode": "R09",
+            "if_all": [
+                "KA02"
+            ],
+            "if_any": [],
+            "if_not": [
+                "F06"
+            ],
+            "then": "H02",
+            "penjelasan": "Jika gagal menemukan OS tetapi waktu BIOS normal, drive penyimpanan kemungkinan tidak terdeteksi atau rusak.",
+            "sumber": "Mueller, S. (2015). Upgrading and Repairing PCs, Bab 11: Hard Disk Interfaces."
+        },
+        {
+            "kode": "R10",
+            "if_all": [
+                "KA02",
+                "F06"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H03",
+            "penjelasan": "Pengaturan tanggal yang ter-reset membuat mode boot (UEFI/Legacy) kembali ke bawaan pabrik sehingga OS gagal dimuat.",
+            "sumber": "CompTIA A+ Certification All-in-One Exam Guide, Bab Motherboard & BIOS."
+        },
+        {
+            "kode": "R11",
+            "if_all": [
+                "F05",
+                "F06"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H03",
+            "penjelasan": "Daya baterai CMOS yang habis menyebabkan chip BIOS kehilangan penyimpanan konfigurasi setiap kali arus utama diputus.",
+            "sumber": "CompTIA A+ Certification All-in-One Exam Guide, Bab Motherboard & BIOS."
+        },
+        {
+            "kode": "R12",
+            "if_all": [
+                "KA03",
+                "F07"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H04",
+            "penjelasan": "Gangguan termal yang menyebabkan mati mendadak menandakan pasta termal mengering atau saluran udara tersumbat total.",
+            "sumber": "Modul Perawatan Perangkat Keras Komputer, Kemendikbud."
+        },
+        {
+            "kode": "R13",
+            "if_all": [
+                "KA03",
+                "F08"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H04",
+            "penjelasan": "Panas berlebih hingga permukaan bodi mengonfirmasi akumulasi panas akibat sirkulasi pendinginan yang buruk.",
+            "sumber": "Modul Perawatan Perangkat Keras Komputer, Kemendikbud."
+        },
+        {
+            "kode": "R14",
+            "if_all": [
+                "KA01",
+                "F11"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H05",
+            "penjelasan": "Kegagalan inisialisasi tampilan atau munculnya artefak visual menandakan kerusakan pada chip grafis (GPU).",
+            "sumber": "Mueller, S. (2015). Upgrading and Repairing PCs, Bab 14: Video Hardware."
+        },
+        {
+            "kode": "R15",
+            "if_all": [
+                "F12",
+                "F13"
+            ],
+            "if_any": [],
+            "if_not": [],
+            "then": "H06",
+            "penjelasan": "Mati total tanpa respons lampu indikator pengisian daya menandakan arus listrik terputus di adaptor atau sirkuit daya utama.",
+            "sumber": "Panduan Dasar Teknisi Motherboard Laptop (Power Rail Troubleshooting)."
+        }
+    ]
+}
